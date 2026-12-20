@@ -58,12 +58,12 @@
 
   // ---------- HOME ----------
   const SIGNS = [
-    ["CB-CAR-033", "Find out why people quit an app", "r", -4, 6],
-    ["CB-CAR-258", "Same dish, perfect, all night", "l", 5, 17],
-    ["CB-CAR-013", "Most of the job is preparation", "r", 3, 27],
-    ["CB-CAR-215", "Listening is the skill", "l", -3, 39],
-    ["CB-CAR-003", "Ask messy data a good question", "r", -5, 51],
-    ["CB-CAR-032", "Write for people who must decide", "l", 4, 63],
+    ["CB-CAR-033", "Find out why people quit an app", "r", -2.5, 6],
+    ["CB-CAR-258", "Same dish, perfect, all night", "l", 2.5, 17],
+    ["CB-CAR-013", "Most of the job is preparation", "r", 1.5, 29],
+    ["CB-CAR-215", "Listening is the skill", "l", -2, 41],
+    ["CB-CAR-003", "Ask messy data a good question", "r", -2.5, 53],
+    ["CB-CAR-032", "Write for people who must decide", "l", 2, 65],
   ];
   const ROAD1 = ["Air Traffic Controller", "Service Designer", "Actuary", "Neuroscientist", "Podcast Producer", "Foreign Service Officer", "Urban Planner", "Behavioural Scientist", "Agricultural Scientist", "Game Designer", "Risk Analyst", "Biomedical Engineer"];
   const ROAD2 = ["Creative Director", "Physiotherapist", "Cloud Architect", "Railway Officer", "Content Strategist", "Chartered Accountant", "Sociologist", "Structural Engineer", "Performance Marketer", "Pharmacist", "Management Consultant", "Architect"];
@@ -72,7 +72,7 @@
   function home() {
     const ux = trialBy["ux-designer"];
     app.innerHTML = `
-    <section class="hero">
+    <div class="hero-wrap"><section class="hero">
       <div>
         <div class="eyebrow">For Class 9 to college, and the parents beside them</div>
         <h1 class="disp">See the work<br>before you<br><span class="hl">choose the course.</span></h1>
@@ -95,7 +95,7 @@
         <div class="base"></div>
         <div class="here"><span class="pin"></span>You are here<small>· choosing what's next</small></div>
       </div>
-    </section>
+    </section></div>
 
     <section class="road" id="explore" aria-label="More careers">
       ${roadRow(ROAD1, "")}${roadRow(ROAD2, "rev")}
@@ -394,8 +394,8 @@
     }
     app.innerHTML = `<section class="trial c-${color}">
       <aside class="trial-side"><div class="sticky">
-        <a href="#/" class="link" style="font-size:14.5px">← Home</a>
-        <div class="eyebrow" style="margin-top:22px;color:var(--ink)">Try a career · ${esc(t.role)} · ${t.minutes} min</div>
+        <a href="#/" class="link" style="font-size:14.5px;display:inline-block;margin-bottom:22px">← Home</a><br>
+        <div class="eyebrow">Try a career · ${esc(t.role)} · ${t.minutes} min</div>
         <h1 class="disp">${esc(t.title)}</h1>
         <p>A slice of the work, written as a scenario. Illustrative until a practising ${esc(t.role)} reviews it.</p>
         <ol class="trial-steps">${marks.map((m, i) => `<li class="${i < at ? "done" : i === at ? "on" : ""}"><i>${i < at ? "✓" : i + 1}</i>${m}</li>`).join("")}</ol>
