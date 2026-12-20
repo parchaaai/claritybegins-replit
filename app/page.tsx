@@ -1,223 +1,169 @@
-import Link from "next/link";
-import { TryTeaser } from "./components/TryTeaser";
-import { CAREER_COUNT, routes, PRIMARY_CTA } from "./site";
+import { L } from "@/components/L";
+import { CoverPlate } from "@/components/CoverPlate";
+import { careers, categories, categoryMarker } from "@/lib/data";
 
-// Real careers most students have never been shown. Used as floating chips in the hero.
-const hiddenCareers = [
-  "Sports Physiotherapist",
-  "Foley Artist",
-  "Heritage Conservator",
-  "Urban Planner",
-  "UX Researcher",
-  "Marine Biologist",
-  "Forensic Accountant",
-  "Game Designer",
-  "Patent Attorney",
-  "Speech Therapist",
-  "Ethical Hacker",
-  "Wildlife Photographer",
+const verbs = [
+  { no: "i", verb: "Discover", line: "A first map of you, not a verdict. A few minutes, then a shortlist with reasons.", to: "/discover", cta: "Discover myself" },
+  { no: "ii", verb: "Explore", line: "Every career we've mapped: the route, the trade-offs, the fields next door and the ones you can pivot to.", to: "/careers", cta: "Explore careers" },
+  { no: "iii", verb: "Try", line: "Do a slice of the real work. Notice whether it energises you or drains you.", to: "/try", cta: "Try a Career" },
+  { no: "iv", verb: "Decide", line: "Talk it through with a Career Strategist who has done the work you're considering.", to: "/decide", cta: "Meet a Career Strategist" },
 ];
 
-const stakes = [
-  {
-    title: "Four years of your life",
-    body: "A degree is years of your days. It should lead somewhere you actually want to go.",
-    color: "var(--blush)",
-  },
-  {
-    title: "A big investment",
-    body: "Families put a lot into a degree. It's worth knowing where it leads before anyone pays for it.",
-    color: "var(--butter)",
-  },
-  {
-    title: "Work you wake up for",
-    body: "The goal isn't just a job. It's work that makes you want to get up every morning.",
-    color: "var(--mint)",
-  },
-];
-
-const journey = [
-  {
-    step: "01",
-    title: "Take the test",
-    body: `Instead of scrolling through ${CAREER_COUNT} careers, answer a few questions and get a shortlist that's worth your time.`,
-    href: routes.test,
-    cta: PRIMARY_CTA,
-    color: "var(--blush)",
-  },
-  {
-    step: "02",
-    title: "Explore the World of Careers",
-    body: "Open any career and see the ones next to it in the same field, the ones you could pivot into, and compare them side by side.",
-    href: routes.careers,
-    cta: "Explore careers",
-    color: "var(--sky)",
-  },
-  {
-    step: "03",
-    title: "Try a career",
-    body: "Do a small piece of the real work. See how it feels before you commit years to it.",
-    href: routes.tryCareer,
-    cta: "Try one now",
-    color: "var(--butter)",
-  },
-  {
-    step: "04",
-    title: "Talk to someone who does it",
-    body: "Hear from mentors who have walked the path, including the parts nobody writes down.",
-    href: routes.mentors,
-    cta: "Meet the mentors",
-    color: "var(--mint)",
-  },
-];
-
-const mentorReasons = [
-  { title: "The real day-to-day", body: "What a Tuesday actually looks like, not what the brochure says." },
-  { title: "Routes nobody shows you", body: "The side doors, the courses that matter, and the ones that don't." },
-  { title: "The mistakes, already made", body: "So you can skip a few of them." },
-  { title: "Honest trade-offs", body: "What they love, what they'd change, and who the job really suits." },
+const habits = [
+  { k: "A shortlist of three", v: "Not thirty. Small enough to look at properly." },
+  { k: "One trial", v: "Feel the work before you trust the idea of it." },
+  { k: "One comparison", v: "Side by side, so trade-offs become visible." },
+  { k: "One dated next step", v: "Something real you'll do by a date you choose." },
 ];
 
 export default function Home() {
+  // Career index: a few names from every field, highest priority first.
+  const index = categories.map((cat) => ({
+    cat,
+    names: careers
+      .filter((c) => c.category === cat)
+      .sort((a, b) => a.priority - b.priority)
+      .slice(0, 4),
+  }));
+
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        <div className="hero__chips" aria-hidden="true">
-          {hiddenCareers.map((c, i) => (
-            <span key={c} className={`float-chip float-chip--${i}`}>
-              {c}
-            </span>
-          ))}
-        </div>
-        <div className="container hero__inner">
-          <p className="eyebrow">The map before the commitment</p>
-          <h1 className="hero__title">
-            There are more <span className="hl">careers</span> than you&rsquo;ve been told about.
-          </h1>
-          <p className="lead hero__lead">
-            ClarityBegins helps you discover {CAREER_COUNT} careers, shortlist the ones that fit you, try the real work,
-            and hear from people who already do it. All before you spend four years on a degree.
-          </p>
-          <div className="cta-row cta-row--center">
-            <Link href={routes.test} className="btn btn--primary btn--lg">
-              {PRIMARY_CTA}
-            </Link>
-            <Link href={routes.careers} className="btn btn--ghost btn--lg">
-              See all {CAREER_COUNT} careers
-            </Link>
+      {/* Screen 1: the cover */}
+      <section className="cover">
+        <div className="wrap">
+          <div className="cover__meta">
+            <span>A field guide to careers for students in India</span>
+            <span>Edition 2.0</span>
+          </div>
+          <div className="cover__grid">
+            <div className="cover__text">
+              <h1 className="cover-title">
+                See the work <em className="ignite">before</em> you choose the course.
+              </h1>
+              <p className="lede">
+                ClarityBegins helps you find careers you didn&rsquo;t know existed, try the real work, and decide with someone who has
+                done it.
+              </p>
+              <div className="actions">
+                <L to="/discover" className="btn btn--primary">Discover myself</L>
+                <L to="/careers" className="btn">Explore careers</L>
+              </div>
+            </div>
+            <CoverPlate />
           </div>
         </div>
       </section>
 
-      {/* Why the right time matters */}
+      {/* Screen 2: what it does, as a verb index */}
       <section className="section">
-        <div className="container">
-          <p className="eyebrow">Why it matters now</p>
-          <h2 className="h2">You&rsquo;re not just picking a course.</h2>
-          <p className="lead narrow">
-            Choosing a career at the right time saves you from spending years, and a lot of money, on something you
-            were never excited about.
-          </p>
-          <div className="grid-3">
-            {stakes.map((s) => (
-              <article key={s.title} className="tile" style={{ ["--tile" as string]: s.color }}>
-                <h3 className="h3">{s.title}</h3>
-                <p>{s.body}</p>
-              </article>
+        <div className="wrap">
+          <div className="chapter">
+            <span className="chapter__no">01</span>
+            <span className="chapter__name">How ClarityBegins helps</span>
+          </div>
+          <div className="verbs ruled">
+            {verbs.map((v) => (
+              <L key={v.verb} to={v.to} className="verbs__row">
+                <span className="verbs__no">{v.no}.</span>
+                <span className="verbs__verb">{v.verb}</span>
+                <span className="verbs__line">{v.line}</span>
+                <span className="verbs__cta arrow">{v.cta}</span>
+              </L>
             ))}
           </div>
         </div>
       </section>
 
-      {/* The journey */}
-      <section className="section section--tint">
-        <div className="container">
-          <p className="eyebrow">How it works</p>
-          <h2 className="h2">From &ldquo;no idea&rdquo; to a career you&rsquo;ve actually tried.</h2>
-          <ol className="journey">
-            {journey.map((j) => (
-              <li key={j.step} className="journey__step" style={{ ["--step" as string]: j.color }}>
-                <span className="journey__num">{j.step}</span>
-                <h3 className="h3">{j.title}</h3>
-                <p>{j.body}</p>
-                <Link href={j.href} className="link-arrow">
-                  {j.cta}
-                </Link>
+      {/* Screen 3: the career index */}
+      <section className="section index-sec">
+        <div className="wrap">
+          <div className="chapter">
+            <span className="chapter__no">02</span>
+            <span className="chapter__name">The index</span>
+            <span className="chapter__aside">{categories.length} fields</span>
+          </div>
+          <h2 className="d1 index-sec__title">
+            Careers you didn&rsquo;t know you <em>could</em> choose.
+          </h2>
+          <ol className="cindex">
+            {index.map((f, i) => (
+              <li key={f.cat} className="cindex__field" style={{ ["--m" as string]: categoryMarker(f.cat) }}>
+                <div className="cindex__head">
+                  <span className="cindex__no">{String(i + 1).padStart(2, "0")}</span>
+                  <L to="/careers" q={{ field: f.cat }} className="cindex__cat">{f.cat}</L>
+                </div>
+                <ul>
+                  {f.names.map((c) => (
+                    <li key={c.id}>
+                      <L to="/career" q={{ id: c.id }}>{c.name}</L>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Try a career teaser */}
-      <section className="section">
-        <div className="container split">
-          <div>
-            <p className="eyebrow">Try a career</p>
-            <h2 className="h2">Don&rsquo;t just read about a job. Do a bit of it.</h2>
-            <p className="lead">
-              Pick a field and step into a real moment from the work. There&rsquo;s no score, just a feel for how people
-              in that job think.
-            </p>
+          <div className="actions">
+            <L to="/careers" className="btn">Open the full index</L>
           </div>
-          <TryTeaser />
         </div>
       </section>
 
-      {/* Mentors: the cherry on top */}
-      <section className="section mentors">
-        <div className="container">
-          <p className="eyebrow">Mentors</p>
-          <h2 className="h2">The best career advice comes from someone who has done the job.</h2>
-          <p className="lead narrow">
-            Every career on ClarityBegins leads back to real people who have lived it. A test can point you somewhere.
-            A mentor tells you what it&rsquo;s really like when you get there.
-          </p>
-          <div className="grid-4">
-            {mentorReasons.map((m) => (
-              <article key={m.title} className="mentor-card">
-                <h3 className="h3">{m.title}</h3>
-                <p>{m.body}</p>
-              </article>
+      {/* Screen 4: why use it */}
+      <section className="section">
+        <div className="wrap grid-2 why-home">
+          <div>
+            <div className="chapter">
+              <span className="chapter__no">03</span>
+              <span className="chapter__name">Why it matters</span>
+            </div>
+            <blockquote className="d2 pull">
+              &ldquo;Don&rsquo;t take directions from someone who&rsquo;s never been where you&rsquo;re going.&rdquo;
+            </blockquote>
+          </div>
+          <div className="why-home__body">
+            <p className="lede">
+              A course is years of your life and a serious investment for your family. Most of us choose it from a handful of careers
+              we&rsquo;ve heard of, and advice from people who haven&rsquo;t done the work.
+            </p>
+            <p className="lede">
+              Young people don&rsquo;t lack potential. They lack exposure. So every page here leads back to the work itself, and to
+              Career Strategists: practitioners who have walked the route and can tell you what it&rsquo;s really like.
+            </p>
+            <div className="actions">
+              <L to="/decide" className="textlink arrow">How Career Strategists help</L>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Screen 5: how to get the most from it */}
+      <section className="section">
+        <div className="wrap">
+          <div className="chapter">
+            <span className="chapter__no">04</span>
+            <span className="chapter__name">Getting the most from it</span>
+            <span className="chapter__aside">Aim for these in two weeks</span>
+          </div>
+          <div className="habits">
+            {habits.map((h, i) => (
+              <div key={h.k} className="habit">
+                <span className="habit__no">{i + 1}</span>
+                <h3 className="d3">{h.k}</h3>
+                <p className="muted">{h.v}</p>
+              </div>
             ))}
           </div>
-          <div className="cta-row">
-            <Link href={routes.mentors} className="btn btn--primary">
-              Meet the mentors
-            </Link>
-            <Link href={routes.mentors} className="btn btn--ghost">
-              Done the job? Become a mentor
-            </Link>
+          <div className="home-end">
+            <h2 className="d2">
+              Start with you, <em>not a catalogue.</em>
+            </h2>
+            <L to="/discover" className="btn btn--primary">Discover myself</L>
           </div>
-        </div>
-      </section>
-
-      {/* Schools & colleges */}
-      <section className="section">
-        <div className="container schools">
-          <div>
-            <p className="eyebrow">For schools and colleges</p>
-            <h2 className="h2">Give every student a map, not a guess.</h2>
-            <p className="lead">
-              Bring the test, the World of Careers, Try a Career and mentor sessions to your students. Pick the plan
-              that fits your school or college.
-            </p>
+          <div className="doors ruled">
+            <L to="/schools"><span>For schools and colleges</span><span className="arrow">Discuss a pilot</span></L>
+            <L to="/mentors"><span>Done the work? Become a mentor</span><span className="arrow">Why mentor</span></L>
+            <L to="/why"><span>How we know what we say</span><span className="arrow">Why ClarityBegins</span></L>
           </div>
-          <Link href={routes.schools} className="btn btn--primary btn--lg">
-            Pick a plan
-          </Link>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="section final">
-        <div className="container final__box">
-          <h2 className="h2">Your career is too important to pick by accident.</h2>
-          <p className="lead">Start with a few questions. See where they take you.</p>
-          <Link href={routes.test} className="btn btn--primary btn--lg">
-            {PRIMARY_CTA}
-          </Link>
         </div>
       </section>
     </>

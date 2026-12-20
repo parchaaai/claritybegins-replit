@@ -5,3 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 .DS_Store
+# Research data is internal; build it locally with scripts/build-data.py
+/data/careers.json
+/data/pathways.json
+/preview

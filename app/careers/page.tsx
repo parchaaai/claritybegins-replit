@@ -1,7 +1,12 @@
-import { ComingNext } from "../components/ComingNext";
+import { Suspense } from "react";
+import { Explore } from "./Explore";
 
-export const metadata = { title: "World of Careers | ClarityBegins" };
+export const metadata = { title: "The World of Careers | ClarityBegins" };
 
 export default function Page() {
-  return <ComingNext title="World of Careers" line="Explore every career, see the ones in the same field and the ones you could pivot into, and compare them side by side." />;
+  return (
+    <Suspense>
+      <Explore />
+    </Suspense>
+  );
 }
