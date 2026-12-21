@@ -1,10 +1,12 @@
 // The onboarding deck. Each card is written by ClarityBegins as an illustrative lens,
 // to be reviewed by a Career Strategist before launch. No salaries, no statistics.
-export type DeckCard = { id: string; work: string; tradeoff: string; lens: string; trial?: string };
+export type DeckCard = { id: string; name: string; field: string; work: string; tradeoff: string; lens: string; trial?: string };
 
 export const deck: DeckCard[] = [
   {
     id: "CB-CAR-033",
+    name: "UX Designer",
+    field: "Design",
     work: "Find out why people get stuck in an app, then redesign it so they don't.",
     tradeoff: "Your work is judged by data and other people's opinions, and many of your ideas get cut.",
     lens: "You fall in love with the problem, not with your design.",
@@ -12,12 +14,16 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-013",
+    name: "Commercial Pilot",
+    field: "Aviation",
     work: "Plan, fly and hand over flights safely, often across time zones.",
     tradeoff: "Training is long and costly, schedules are irregular, and medical fitness is checked throughout your career.",
     lens: "Most of the job is preparation. The calm comes from doing the routine parts perfectly.",
   },
   {
     id: "CB-CAR-215",
+    name: "Counselling Psychologist",
+    field: "Psychology",
     work: "Help people make sense of what they're going through, one conversation at a time.",
     tradeoff: "The route is long, a master's is usually expected, and you carry other people's hard stories.",
     lens: "Listening is the skill. Fixing people quickly is not the job.",
@@ -25,6 +31,8 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-258",
+    name: "Chef",
+    field: "Food",
     work: "Turn ingredients into dishes, at speed, the same way every time, for strangers.",
     tradeoff: "Long hours on your feet, and you work while others celebrate: evenings, weekends, festivals.",
     lens: "The creative part is a small slice. The rest is discipline and timing.",
@@ -32,6 +40,8 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-003",
+    name: "Data Scientist",
+    field: "Data & tech",
     work: "Find patterns in messy data and turn them into decisions people can act on.",
     tradeoff: "Much of the day is cleaning data before anything interesting happens. Maths and code are daily tools.",
     lens: "The hard part isn't the model. It's asking the right question.",
@@ -39,6 +49,8 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-035",
+    name: "Product Manager",
+    field: "Business",
     work: "Decide what a product team builds next, and explain why.",
     tradeoff: "You have responsibility without authority: you persuade, you can't order. It's rarely a first job.",
     lens: "Saying no to good ideas is most of the work.",
@@ -46,24 +58,32 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-012",
+    name: "Architect",
+    field: "Design & build",
     work: "Design buildings and spaces that people will live, learn and work in.",
     tradeoff: "A five-year degree, long studio nights, and years of experience before you lead your own projects.",
     lens: "Every line on a drawing is a decision someone will walk through.",
   },
   {
     id: "CB-CAR-017",
+    name: "Physiotherapist",
+    field: "Health",
     work: "Help people get their movement back after an injury, surgery or illness.",
     tradeoff: "Physical, people-heavy days, and progress with a patient can be slow.",
     lens: "You're part coach, part detective.",
   },
   {
     id: "CB-CAR-029",
+    name: "Lawyer",
+    field: "Law",
     work: "Read, argue and write to protect someone's interests.",
     tradeoff: "The early years are long and reading-heavy, and building a practice takes time.",
     lens: "Detail wins more often than speeches do.",
   },
   {
     id: "CB-CAR-032",
+    name: "Policy Analyst",
+    field: "Public policy",
     work: "Study a public problem and recommend what a government should do about it.",
     tradeoff: "Feedback is slow. Your report may shape a decision, or sit on a shelf.",
     lens: "You write for busy people who have to decide.",
@@ -71,12 +91,16 @@ export const deck: DeckCard[] = [
   },
   {
     id: "CB-CAR-054",
+    name: "Game Designer",
+    field: "Games",
     work: "Design the rules, levels and feelings of a game.",
     tradeoff: "Playing games isn't the job. Testing the same level fifty times is.",
     lens: "Fun is something you build, test and rebuild.",
   },
   {
     id: "CB-CAR-070",
+    name: "Urban Planner",
+    field: "Cities",
     work: "Shape how a city grows: roads, homes, parks and transport.",
     tradeoff: "Projects take years, run through government processes, and involve many opinions.",
     lens: "Half of it is data. The other half is listening to people who disagree.",

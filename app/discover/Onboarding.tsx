@@ -15,6 +15,9 @@ export function Onboarding() {
   const [step, setStep] = useState<Step>("intro");
   const [i, setI] = useState(0);
   const n = order.indexOf(step);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [step]);
 
   return (
     <section className="ob">

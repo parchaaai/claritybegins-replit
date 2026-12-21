@@ -11,6 +11,7 @@ rm -f _not-found.html
 bid=$(ls _next/static | grep '^_' || true)
 mv _next nx
 [ -n "$bid" ] && rm -rf "nx/static/$bid"
+find nx/static -name "_*" -delete
 grep -rl "_next/" . --include=*.html --include=*.js --include=*.css | xargs sed -i 's#_next/#nx/#g'
 find . -type d -empty -delete
 echo "Preview ready in ./preview"

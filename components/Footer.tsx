@@ -6,7 +6,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot__grid">
           <p className="foot__line">
-            Explore first. Understand deeply. <em>Commit consciously.</em>
+            Clarity begins <em>with trying.</em>
           </p>
           <div>
             <h4>The loop</h4>
