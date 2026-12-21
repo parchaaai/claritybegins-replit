@@ -1,0 +1,49 @@
+[
+{
+"id": "P02",
+"name": "Science with PCB (Class 11–12)",
+"group": "Stream choice after Class 10",
+"stream": "After Class 10",
+"route": "School admission on Class 10 marks / school criteria",
+"duration": "2 years",
+"institutions": "Any CBSE, ICSE or state-board school",
+"skills": "Biology, chemistry, memory plus application, patience for long exams",
+"myth": "PCB means MBBS or nothing.",
+"reality": "PCB also leads to nursing, physiotherapy, allied health, pharmacy, BAMS, BSc life sciences and, through CUET, many BA/BSc courses including psychology. Engineering and B.Arch need Maths, so PCB alone closes those.",
+"suits": "Students drawn to health, life sciences or people-care roles",
+"notFor": "Students who want engineering or architecture later (take PCM or PCMB)",
+"firstStep": "List five non-MBBS PCB courses and check which ones need NEET-UG.",
+"careers": [
+"CB-CAR-014",
+"CB-CAR-016",
+"CB-CAR-017",
+"CB-CAR-018"
+],
+"verification": "Guidance only, no figures",
+"checked": "15 Dec 2026",
+"sources": "Not in scope of this pass (no figures, or not reachable)"
+},
+{
+"id": "P07",
+"name": "Psychology (BA / BSc, then MA / MSc)",
+"group": "Psychology",
+"stream": "Any stream (Psychology in Class 12 helps but is not required at most colleges)",
+"route": "CUET-UG for central universities; university tests or merit elsewhere",
+"duration": "3–4 years UG + 2 years PG",
+"institutions": "Lady Shri Ram College (DU), Christ University, Fergusson College",
+"skills": "Listening, research methods, statistics, writing, ethics",
+"myth": "A psychology degree makes you a therapist.",
+"reality": "A BA/BSc alone does not qualify you to practise therapy. Clinical practice needs an RCI-recognised clinical qualification. Graduates also go into HR, research, UX research, school counselling (with further training) and content.",
+"suits": "Students curious about people who are fine with 5–7 years of study before stable pay",
+"notFor": "Students who need a high salary right after a bachelor's",
+"firstStep": "Read two colleges' psychology syllabi side by side and talk to one current MA student.",
+"careers": [
+"CB-CAR-038",
+"CB-CAR-215",
+"CB-CAR-216"
+],
+"verification": "Pay figure is a Glassdoor range, not fresher-specific",
+"checked": "15 Dec 2026",
+"sources": "Not in scope of this pass (no figures, or not reachable)"
+}
+]
